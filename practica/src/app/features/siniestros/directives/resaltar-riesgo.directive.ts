@@ -32,15 +32,113 @@
 //     con riesgo y sin riesgo. El interruptor debe escuchar dos entradas
 //     y varios eventos del host, y su salida es una clase CSS.
 // ==================================================================
-import { Directive } from '@angular/core';
+import {
+  Directive,
+  ElementRef,
+  HostListener,
+  Inject,
+  Input,
+  Renderer2,
+} from "@angular/core";
+
+import { CONFIG_FINANCIERA, ConfigFinanciera } from "../tokens/insurtech-config.token";
 
 // TODO (FASE 3): Agrega los decoradores y decorators necesarios a la
 //   clase: @Directive, @Input, @HostListener, ElementRef, Renderer2 e
 //   @Inject(CONFIG_FINANCIERA) para el umbral.
 @Directive({
-  selector: '[appResaltarRiesgo]'
+  selector: "[appResaltarRiesgo]",
 })
 export class ResaltarRiesgoDirective {
+  private montoEstimado = 0;
+  private clasificacionRiesgo: "ALTO" | "MEDIO" | "BAJO" = "BAJO";
+
+  private enRiesgo = false;
+  private enfocado = false;
+
+  @Input()
+  set appResaltarRiesgo(monto: number) {
+    this.montoEstimado = monto;
+    this.actualizarResaltado();
+  }
+
+  @Input()
+  set appClasificacionRiesgo(clasificacion: "ALTO" | "MEDIO" | "BAJO") {
+    this.clasificacionRiesgo = clasificacion;
+    this.actualizarResaltado();
+  }
+
+  constructor(
+    private readonly elementRef: ElementRef,
+    private readonly renderer: Renderer2,
+    @Inject(CONFIG_FINANCIERA)
+    private readonly config: ConfigFinanciera,
+  ) {}
+
+  private actualizarResaltado(): void {
+    this.enRiesgo =
+      this.montoEstimado > this.config.montoCriticoCop ||
+      this.clasificacionRiesgo === "ALTO";
+
+    if (this.enRiesgo) {
+      this.renderer.addClass(this.elementRef.nativeElement, "resaltado-riesgo");
+    } else {
+      this.renderer.removeClass(
+        this.elementRef.nativeElement,
+        "resaltado-riesgo",
+      );
+
+      this.renderer.removeClass(
+        this.elementRef.nativeElement,
+        "resaltado-riesgo-enfocado",
+      );
+    }
+
+    this.actualizarEnfasis();
+  }
+
+  private actualizarEnfasis(): void {
+    if (this.enRiesgo && this.enfocado) {
+      this.renderer.addClass(
+        this.elementRef.nativeElement,
+        "resaltado-riesgo-enfocado",
+      );
+    } else {
+      this.renderer.removeClass(
+        this.elementRef.nativeElement,
+        "resaltado-riesgo-enfocado",
+      );
+    }
+  }
+
+  @HostListener("focus")
+  onFocus(): void {
+    if (this.enRiesgo) {
+      this.enfocado = true;
+      this.actualizarEnfasis();
+    }
+  }
+
+  @HostListener("blur")
+  onBlur(): void {
+    this.enfocado = false;
+    this.actualizarEnfasis();
+  }
+
+  @HostListener("pointerenter")
+  onPointerEnter(): void {
+    if (this.enRiesgo) {
+      this.enfocado = true;
+      this.actualizarEnfasis();
+    }
+  }
+
+  @HostListener("pointerleave")
+  onPointerLeave(): void {
+    this.enfocado = false;
+    this.actualizarEnfasis();
+  }
+
   // TODO (FASE 3): Declara los inputs:
   //   - appResaltarRiesgo (monto estimado)
   //   - appClasificacionRiesgo (clasificación: 'ALTO' | 'MEDIO' | 'BAJO')

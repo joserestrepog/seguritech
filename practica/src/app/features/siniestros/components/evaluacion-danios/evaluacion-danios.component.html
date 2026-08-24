@@ -25,7 +25,9 @@
     </span>
   </section>
 
-  <p *ngIf="cargando" class="evaluacion-danios__cargando">Cargando siniestros…</p>
+  <p *ngIf="cargando" class="evaluacion-danios__cargando">
+    Cargando siniestros…
+  </p>
 
   <div
     *ngIf="!cargando"
@@ -33,7 +35,10 @@
     role="table"
     aria-label="Listado de siniestros en evaluación"
   >
-    <div class="evaluacion-danios__fila evaluacion-danios__fila--cabecera" role="row">
+    <div
+      class="evaluacion-danios__fila evaluacion-danios__fila--cabecera"
+      role="row"
+    >
       <span role="columnheader">Póliza</span>
       <span role="columnheader">Asegurado</span>
       <span role="columnheader">Tipo</span>
@@ -61,6 +66,8 @@
       class="evaluacion-danios__fila"
       role="row"
       tabindex="0"
+      [appResaltarRiesgo]="siniestro.montoEstimado"
+      [appClasificacionRiesgo]="siniestro.clasificacionRiesgo"
     >
       <!--
         TODO (FASE 3): Aplica tu directiva [appResaltarRiesgo] con el
@@ -78,7 +85,7 @@
       <span role="cell">{{ siniestro.poliza }}</span>
       <span role="cell">{{ siniestro.asegurado }}</span>
       <span role="cell">{{ siniestro.tipo }}</span>
-      <span role="cell">{{ siniestro.montoEstimado | currency: 'COP' }}</span>
+      <span role="cell">{{ siniestro.montoEstimado | currency: "COP" }}</span>
       <span role="cell">{{ siniestro.clasificacionRiesgo }}</span>
       <span role="cell">{{ siniestro.estado }}</span>
       <span role="cell">
@@ -100,16 +107,17 @@
   >
     <h2>Liquidación calculada (instancia aislada del componente)</h2>
     <p>
-      Siniestro #{{ liquidacionActual.idSiniestro }} —
-      Valor a pagar:
-      <strong>{{ liquidacionActual.valorLiquidacion | currency: 'COP' }}</strong>
-      (deducible {{ liquidacionActual.deducible | currency: 'COP' }})
+      Siniestro #{{ liquidacionActual.idSiniestro }} — Valor a pagar:
+      <strong>{{
+        liquidacionActual.valorLiquidacion | currency: "COP"
+      }}</strong>
+      (deducible {{ liquidacionActual.deducible | currency: "COP" }})
     </p>
     <p class="evaluacion-danios__auditoria">
       Configuración usada (auditoría): tasa deducible
       {{ liquidacionActual.configUsada.tasaDeducible }}% · tope cobertura
       {{ liquidacionActual.configUsada.topeCobertura }} · mínimo
-      {{ liquidacionActual.configUsada.minimoLiquidable | currency: 'COP' }}
+      {{ liquidacionActual.configUsada.minimoLiquidable | currency: "COP" }}
     </p>
   </section>
 </div>
