@@ -1,0 +1,30 @@
+/* ==================================================================
+   Estilos globales de la SPA SeguriTech Siniestros (Práctica)
+   ================================================================== */
+
+body {
+  margin: 0;
+  background: #f4f7fa;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ------------------------------------------------------------------
+   TODO (FASE 3): Define aquí los estilos ACCESIBLES que aplicará tu
+   directiva [appResaltarRiesgo] sobre las filas de riesgo.
+   Recuerda que la directiva manipula el DOM con Renderer2 agregando o
+   removiendo clases sobre el elemento host.
+
+   PROBLEMA:
+     Una fila de siniestro crítico debe distinguirse visualmente de
+     inmediato y respetar contraste para usuarios con baja visión.
+
+   CRITERIO DE ACEPTACIÓN:
+     - La clase de resaltado base y la clase de énfasis (foco/puntero)
+       quedan definidas después de completar esta sección.
+     - El resaltado es perceptible (color de fondo, borde, sombra) sin
+       depender solo del color (accesibilidad).
+
+   REFLEXIÓN DE DISEÑO:
+     ¿Por qué las clases las define el CSS global y no estilos inline?
+     ¿Qué ventaja tiene que la directiva solo agregue/remueva clases?
+   ------------------------------------------------------------------ */

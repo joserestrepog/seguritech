@@ -1,0 +1,140 @@
+// ==================================================================
+// Estilos del componente de evaluación de daños (Práctica)
+// ==================================================================
+.evaluacion-danios {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #263238;
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  &__encabezado {
+    border-bottom: 2px solid #0f7b8c;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+
+    h1 {
+      margin: 0 0 8px 0;
+      color: #0f4c5c;
+      font-size: 1.6rem;
+    }
+  }
+
+  &__monto-critico {
+    margin: 0;
+    color: #5d6d7e;
+    font-size: 0.95rem;
+
+    strong {
+      color: #a11f2f;
+    }
+  }
+
+  &__acciones {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  &__contador {
+    background: #eaf2f8;
+    border: 1px solid #d4e6f1;
+    border-radius: 16px;
+    padding: 4px 12px;
+    font-size: 0.85rem;
+  }
+
+  &__cargando {
+    color: #5d6d7e;
+    font-style: italic;
+  }
+
+  &__tabla-contenedor {
+    border: 1px solid #d4e6f1;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+
+  &__fila {
+    display: grid;
+    grid-template-columns: 130px 1.6fr 1fr 1fr 0.8fr 1.1fr 0.7fr;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 14px;
+    border-bottom: 1px solid #e5eef4;
+    transition: box-shadow 0.15s ease, background-color 0.15s ease;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &--cabecera {
+      background: #0f4c5c;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+  }
+
+  &__liquidacion {
+    background: #f4fbf4;
+    border: 1px solid #b8e0b8;
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 8px;
+
+    h2 {
+      margin: 0 0 8px 0;
+      color: #1e6b3a;
+      font-size: 1.1rem;
+    }
+
+    p {
+      margin: 4px 0;
+    }
+
+    strong {
+      color: #1e6b3a;
+    }
+  }
+
+  &__auditoria {
+    font-size: 0.85rem;
+    color: #5d6d7e;
+  }
+}
+
+// Botones reutilizables de la SPA.
+.btn {
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+
+  &:hover {
+    filter: brightness(1.08);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #0f7b8c;
+    outline-offset: 2px;
+  }
+
+  &--primario {
+    background: #0f7b8c;
+    color: #ffffff;
+  }
+
+  &--secundario {
+    background: #ecf3f6;
+    color: #0f4c5c;
+    border: 1px solid #b9d3e0;
+  }
+}

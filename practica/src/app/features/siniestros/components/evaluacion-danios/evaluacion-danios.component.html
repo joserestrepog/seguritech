@@ -1,0 +1,115 @@
+<!-- ==================================================================
+     Plantilla del componente de evaluación de daños (Práctica)
+     ==================================================================
+     FASE 4: Aquí se aplica *ngFor con trackBy (función del .ts).
+     FASE 3: Aquí se aplica la directiva [appResaltarRiesgo].
+     ================================================================== -->
+<div class="evaluacion-danios">
+  <header class="evaluacion-danios__encabezado">
+    <h1>Evaluación de siniestros — SeguriTech (Práctica)</h1>
+    <!-- TODO (FASE 1/3): Muestra el monto crítico configurado (se
+         obtiene de CONFIG_FINANCIERA en el .ts). Ese número es la regla
+         de negocio visible: justo el umbral que tu directiva aplicará. -->
+  </header>
+
+  <section class="evaluacion-danios__acciones">
+    <button
+      type="button"
+      class="btn btn--primario"
+      (click)="simularActualizacionEnTiempoReal()"
+    >
+      Simular actualización en tiempo real
+    </button>
+    <span class="evaluacion-danios__contador" aria-live="polite">
+      Mutaciones aplicadas: {{ contadorMutaciones }}
+    </span>
+  </section>
+
+  <p *ngIf="cargando" class="evaluacion-danios__cargando">Cargando siniestros…</p>
+
+  <div
+    *ngIf="!cargando"
+    class="evaluacion-danios__tabla-contenedor"
+    role="table"
+    aria-label="Listado de siniestros en evaluación"
+  >
+    <div class="evaluacion-danios__fila evaluacion-danios__fila--cabecera" role="row">
+      <span role="columnheader">Póliza</span>
+      <span role="columnheader">Asegurado</span>
+      <span role="columnheader">Tipo</span>
+      <span role="columnheader">Monto estimado</span>
+      <span role="columnheader">Riesgo</span>
+      <span role="columnheader">Estado</span>
+      <span role="columnheader">Acción</span>
+    </div>
+
+    <!--
+      TODO (FASE 4): Agrega trackBy: rastrearPorId a este *ngFor.
+      PROBLEMA:
+        Cada mutación en tiempo real dispara la detección de cambios.
+        Sin una función trackBy, Angular recrea TODOS los nodos del
+        listado (destrucción + creación), lo que repinta el DOM completo.
+      CRITERIO DE ACEPTACIÓN:
+        - Tras varias mutaciones, los mismos elementos del DOM se
+          mantienen (solo cambian sus datos).
+      REFLEXIÓN DE DISEÑO:
+        ¿Qué le devuelve tu función a Angular para que pueda reutilizar
+        una fila? ¿Por qué devolver el id (y no el índice)?
+    -->
+    <div
+      *ngFor="let siniestro of siniestros"
+      class="evaluacion-danios__fila"
+      role="row"
+      tabindex="0"
+    >
+      <!--
+        TODO (FASE 3): Aplica tu directiva [appResaltarRiesgo] con el
+        monto estimado y la clasificación de riesgo del siniestro.
+        PROBLEMA:
+          La regla 1 de SeguriTech exige que los siniestros críticos se
+          vean de inmediato (y se intensifiquen con foco/puntero).
+        CRITERIO DE ACEPTACIÓN:
+          - Una fila con monto > umbral O riesgo ALTO queda resaltada.
+          - El resaltado se intensifica al enfocar o pasar el puntero.
+        REFLEXIÓN DE DISEÑO:
+          ¿Por qué la directiva recibe el monto y la clasificación por
+          separado si la regla es una sola condición compuesta?
+      -->
+      <span role="cell">{{ siniestro.poliza }}</span>
+      <span role="cell">{{ siniestro.asegurado }}</span>
+      <span role="cell">{{ siniestro.tipo }}</span>
+      <span role="cell">{{ siniestro.montoEstimado | currency: 'COP' }}</span>
+      <span role="cell">{{ siniestro.clasificacionRiesgo }}</span>
+      <span role="cell">{{ siniestro.estado }}</span>
+      <span role="cell">
+        <button
+          type="button"
+          class="btn btn--secundario"
+          (click)="calcularLiquidacion(siniestro)"
+        >
+          Liquidar
+        </button>
+      </span>
+    </div>
+  </div>
+
+  <section
+    *ngIf="liquidacionActual"
+    class="evaluacion-danios__liquidacion"
+    aria-live="polite"
+  >
+    <h2>Liquidación calculada (instancia aislada del componente)</h2>
+    <p>
+      Siniestro #{{ liquidacionActual.idSiniestro }} —
+      Valor a pagar:
+      <strong>{{ liquidacionActual.valorLiquidacion | currency: 'COP' }}</strong>
+      (deducible {{ liquidacionActual.deducible | currency: 'COP' }})
+    </p>
+    <p class="evaluacion-danios__auditoria">
+      Configuración usada (auditoría): tasa deducible
+      {{ liquidacionActual.configUsada.tasaDeducible }}% · tope cobertura
+      {{ liquidacionActual.configUsada.topeCobertura }} · mínimo
+      {{ liquidacionActual.configUsada.minimoLiquidable | currency: 'COP' }}
+    </p>
+  </section>
+</div>

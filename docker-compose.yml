@@ -1,0 +1,55 @@
+# ------------------------------------------------------------------
+# SeguriTech - Plataforma de Liquidación e Inspección Técnica de Siniestros
+# Orquestación Docker del taller de Arquitectura Frontend con Angular (Nivel 2)
+#
+# Servicios:
+#   1. seguritech-solucion-app    -> Angular CLI (puerto host 4201 -> contenedor 4200)
+#   2. seguritech-practica-app    -> Angular CLI (puerto host 4202 -> contenedor 4200)
+#   3. seguritech-servidor-mock   -> API simulada Express (puerto host 3000)
+#
+# Uso:
+#   docker compose up --build
+#   Solución : http://localhost:4201
+#   Práctica : http://localhost:4202
+# ------------------------------------------------------------------
+services:
+  seguritech-solucion-app:
+    build:
+      context: ./solucion
+    container_name: seguritech-solucion-app
+    ports:
+      - "4201:4200"
+    volumes:
+      - ./solucion:/app
+      - /app/node_modules
+    working_dir: /app
+    networks:
+      - seguritech-network
+
+  seguritech-practica-app:
+    build:
+      context: ./practica
+    container_name: seguritech-practica-app
+    ports:
+      - "4202:4200"
+    volumes:
+      - ./practica:/app
+      - /app/node_modules
+    working_dir: /app
+    networks:
+      - seguritech-network
+
+  seguritech-servidor-mock:
+    build:
+      context: ./servidor-mock-siniestros
+    container_name: seguritech-servidor-mock
+    ports:
+      - "3000:3000"
+    working_dir: /app
+    command: node server.js
+    networks:
+      - seguritech-network
+
+networks:
+  seguritech-network:
+    driver: bridge

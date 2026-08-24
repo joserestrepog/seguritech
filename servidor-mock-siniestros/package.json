@@ -1,0 +1,13 @@
+{
+  "name": "servidor-mock-siniestros",
+  "version": "1.0.0",
+  "description": "API simulada del módulo de evaluación y liquidación de siniestros de SeguriTech (Insurtech)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2"
+  }
+}
