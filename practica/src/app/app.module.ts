@@ -23,25 +23,38 @@
 //     ¿Qué gana la aplicación al poder sobrescribir estos valores por
 //     ambiente o por prueba unitaria?
 // ==================================================================
-import { NgModule } from '@angular/core';
-import { BrowserModule } from '@angular/platform-browser';
-import { HttpClientModule } from '@angular/common/http';
-import { AppComponent } from './app.component';
-import { SiniestrosModule } from './features/siniestros/siniestros.module';
+import { NgModule } from "@angular/core";
+import { BrowserModule } from "@angular/platform-browser";
+import { HttpClientModule } from "@angular/common/http";
+import { AppComponent } from "./app.component";
+import { SiniestrosModule } from "./features/siniestros/siniestros.module";
+import {
+  API_ENDPOINT_CONFIG,
+  CONFIG_FINANCIERA,
+} from "./features/siniestros/tokens/insurtech-config.token";
 
 @NgModule({
-  declarations: [
-    AppComponent
-  ],
-  imports: [
-    BrowserModule,
-    HttpClientModule,
-    SiniestrosModule
-  ],
+  declarations: [AppComponent],
+  imports: [BrowserModule, HttpClientModule, SiniestrosModule],
   providers: [
-    // TODO (FASE 1): Agrega aquí el proveedor de API_ENDPOINT_CONFIG
-    //   y el proveedor de CONFIG_FINANCIERA.
+    {
+      provide: API_ENDPOINT_CONFIG,
+      useValue: Object.freeze({
+        auth: "http://localhost:3000/auth",
+        siniestros: "http://localhost:3000/siniestros",
+        liquidacion: "http://localhost:3000/liquidacion",
+      }),
+    },
+    {
+      provide: CONFIG_FINANCIERA,
+      useValue: Object.freeze({
+        montoCriticoCop: 5000000,
+        topeCobertura: 0.9,
+        tasaDeducible: 10,
+        minimoLiquidable: 500000,
+      }),
+    },
   ],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
 })
-export class AppModule { }
+export class AppModule {}

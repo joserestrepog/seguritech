@@ -44,25 +44,37 @@
 //     componente? ¿Qué ventaja tiene que el componente reciba el modelo
 //     de dominio ya limpio?
 // ==================================================================
-import { Inject, Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { Siniestro } from '../models/siniestro.model';
-import { LiquidacionResultado } from '../models/liquidacion.model';
+import { Inject, Injectable } from "@angular/core";
+import { HttpClient } from "@angular/common/http";
+import { Observable } from "rxjs";
+import { map } from "rxjs/operators";
+import { Siniestro } from "../models/siniestro.model";
+import { LiquidacionResultado } from "../models/liquidacion.model";
+import {
+  API_ENDPOINT_CONFIG,
+  ApiEndpointConfig,
+} from "../tokens/insurtech-config.token";
 
 // TODO (FASE 1): Declara aquí la interfaz RespuestaApi<T> que representa
 //   el envoltorio estándar: { exito: boolean; mensaje: string;
 //   datos: T; codigoHttp: number }. La usarás para tipar las llamadas
 //   HTTP antes de extraer `datos`.
 
+interface RespuestaApi<T> {
+  exito: boolean;
+  mensaje: string;
+  datos: T;
+  codigoHttp: number;
+}
+
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
 export class SiniestrosApiService {
   constructor(
-    private readonly http: HttpClient
-    // TODO (FASE 1): Inyecta aquí la configuración de endpoints con
-    //   @Inject(API_ENDPOINT_CONFIG).
+    private readonly http: HttpClient,
+    @Inject(API_ENDPOINT_CONFIG)
+    private readonly endpoints: ApiEndpointConfig,
   ) {}
 
   /** Obtiene el catálogo maestro de siniestros. */
@@ -72,14 +84,22 @@ export class SiniestrosApiService {
     //   respuesta llega envuelta en { datos }. Tipa la llamada con
     //   RespuestaApi<Siniestro[]> y extrae `datos` antes de emitir
     //   (puedes usar el operador map de RxJS).
-    return this.http.get<Siniestro[]>('');
+    return this.http
+      .get<RespuestaApi<Siniestro[]>>(this.endpoints.siniestros)
+      .pipe(map((respuesta) => respuesta.datos));
   }
 
   /** Obtiene la liquidación de referencia desde el backend. */
-  obtenerLiquidacionReferencia(idSiniestro: number): Observable<LiquidacionResultado> {
+  obtenerLiquidacionReferencia(
+    idSiniestro: number,
+  ): Observable<LiquidacionResultado> {
     // TODO (FASE 1): Realiza el GET usando
     //   `${this.endpoints.liquidacion}/${idSiniestro}` y extrae `datos`
     //   con RespuestaApi<LiquidacionResultado>.
-    return this.http.get<LiquidacionResultado>('');
+    return this.http
+      .get<
+        RespuestaApi<LiquidacionResultado>
+      >(`${this.endpoints.liquidacion}/${idSiniestro}`)
+      .pipe(map((respuesta) => respuesta.datos));
   }
 }

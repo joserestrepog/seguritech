@@ -9,7 +9,7 @@
 // servicios. El objetivo de esta fase es que esos valores viajen por la
 // jerarquía de inyectores mediante InjectionToken y @Inject().
 // ==================================================================
-import { InjectionToken } from '@angular/core';
+import { InjectionToken } from "@angular/core";
 
 /** URLs base de los microservicios de SeguriTech. */
 export interface ApiEndpointConfig {
@@ -68,3 +68,11 @@ export interface ConfigFinanciera {
 //   REFLEXIÓN DE DISEÑO:
 //     ¿Qué pasa si el negocio decide mañana cambiar el umbral crítico a
 //     $8.000.000? ¿Cuántos archivos tendrías que tocar según tu diseño?
+
+export const API_ENDPOINT_CONFIG = new InjectionToken<ApiEndpointConfig>(
+  "API_ENDPOINT_CONFIG",
+);
+
+export const CONFIG_FINANCIERA = new InjectionToken<ConfigFinanciera>(
+  "CONFIG_FINANCIERA",
+);
