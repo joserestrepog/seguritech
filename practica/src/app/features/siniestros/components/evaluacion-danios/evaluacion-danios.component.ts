@@ -37,7 +37,8 @@ import { SiniestrosApiService } from '../../services/siniestros-api.service';
 @Component({
   selector: 'app-evaluacion-danios',
   templateUrl: './evaluacion-danios.component.html',
-  styleUrls: ['./evaluacion-danios.component.scss']
+  styleUrls: ['./evaluacion-danios.component.scss'],
+  providers: [LiquidacionCalculadorService],
   // TODO (FASE 2): Agrega providers: [LiquidacionCalculadorService]
   //   al decorador. Cada instancia de este componente debe tener SU
   //   PROPIA instancia del calculador.

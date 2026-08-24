@@ -47,7 +47,7 @@ import {
     },
     {
       provide: CONFIG_FINANCIERA,
-      useValue: Object.freeze({
+      useFactory: () => ({
         montoCriticoCop: 5000000,
         topeCobertura: 0.9,
         tasaDeducible: 10,

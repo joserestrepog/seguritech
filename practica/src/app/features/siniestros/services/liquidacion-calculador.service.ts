@@ -26,21 +26,24 @@
 //     componente que la creó se destruye? ¿Por qué eso es una ventaja
 //     para un estado efímero?
 // ==================================================================
-import { Inject, Injectable } from '@angular/core';
-import { CONFIG_FINANCIERA } from '../tokens/insurtech-config.token';
-import { LiquidacionResultado } from '../models/liquidacion.model';
-import { Siniestro } from '../models/siniestro.model';
+import { Inject, Injectable } from "@angular/core";
+import {
+  CONFIG_FINANCIERA,
+  ConfigFinanciera,
+} from "../tokens/insurtech-config.token";
+import { LiquidacionResultado } from "../models/liquidacion.model";
+import { Siniestro } from "../models/siniestro.model";
 
 // TODO (FASE 2): Este servicio debe poder inyectarse a nivel de
 //   componente. Decide el decorador y el mecanismo de provisión
 //   adecuados (sin providedIn: 'root').
 @Injectable()
 export class LiquidacionCalculadorService {
+  private ultimaLiquidacion: LiquidacionResultado | null = null;
 
   constructor(
-    // TODO (FASE 1/2): Inyecta CONFIG_FINANCIERA con @Inject().
-    // La configuración trae topeCobertura, tasaDeducible y
-    // minimoLiquidable para el cálculo.
+    @Inject(CONFIG_FINANCIERA)
+    private readonly config: ConfigFinanciera,
   ) {}
 
   /** Calcula la liquidación de un siniestro. */
@@ -50,7 +53,31 @@ export class LiquidacionCalculadorService {
     //   2. deducible       = montoLiquidable * (tasaDeducible / 100)
     //   3. valorLiquidacion = montoLiquidable - deducible
     //   Guarda una copia del resultado como estado interno y devuélvelo.
-    throw new Error('Método no implementado: calcularLiquidacion');
+    const montoLiquidable = Math.max(
+      siniestro.montoEstimado * this.config.topeCobertura,
+      this.config.minimoLiquidable,
+    );
+
+    const deducible = montoLiquidable * (this.config.tasaDeducible / 100);
+
+    const valorLiquidacion = montoLiquidable - deducible;
+
+    const resultado: LiquidacionResultado = {
+      idSiniestro: siniestro.id,
+      montoLiquidable,
+      deducible,
+      valorLiquidacion,
+      fechaCalculo: new Date().toISOString(),
+      configUsada: {
+        tasaDeducible: this.config.tasaDeducible,
+        topeCobertura: this.config.topeCobertura,
+        minimoLiquidable: this.config.minimoLiquidable,
+      },
+    };
+
+    this.ultimaLiquidacion = { ...resultado };
+
+    return { ...resultado };
   }
 
   /** Devuelve una COPIA del último cálculo (auditoría) o null. */
@@ -58,12 +85,12 @@ export class LiquidacionCalculadorService {
     // TODO (FASE 2): Devuelve una copia del último resultado calculado.
     //   Nota: devolver la misma referencia permitiría que quien recibe
     //   el objeto lo mute y contamine el estado interno.
-    throw new Error('Método no implementado: obtenerUltimaLiquidacion');
+    return this.ultimaLiquidacion ? { ...this.ultimaLiquidacion } : null;
   }
 
   /** Limpia el estado temporal. Útil al cerrar el reporte. */
   limpiarEstado(): void {
     // TODO (FASE 2): Restablece el estado interno a null.
-    throw new Error('Método no implementado: limpiarEstado');
+    this.ultimaLiquidacion = null;
   }
 }
