@@ -62,7 +62,7 @@
         una fila? ¿Por qué devolver el id (y no el índice)?
     -->
     <div
-      *ngFor="let siniestro of siniestros"
+      *ngFor="let siniestro of siniestros; trackBy: rastrearPorId"
       class="evaluacion-danios__fila"
       role="row"
       tabindex="0"

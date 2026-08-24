@@ -28,16 +28,16 @@
 //     ¿Qué diferencia hay entre reutilizar un nodo DOM y volver a
 //     crearlo? ¿Cuándo usarías una llave compuesta en lugar de solo id?
 // ==================================================================
-import { Component, OnInit } from '@angular/core';
-import { Siniestro } from '../../models/siniestro.model';
-import { LiquidacionResultado } from '../../models/liquidacion.model';
-import { LiquidacionCalculadorService } from '../../services/liquidacion-calculador.service';
-import { SiniestrosApiService } from '../../services/siniestros-api.service';
+import { Component, OnInit } from "@angular/core";
+import { Siniestro } from "../../models/siniestro.model";
+import { LiquidacionResultado } from "../../models/liquidacion.model";
+import { LiquidacionCalculadorService } from "../../services/liquidacion-calculador.service";
+import { SiniestrosApiService } from "../../services/siniestros-api.service";
 
 @Component({
-  selector: 'app-evaluacion-danios',
-  templateUrl: './evaluacion-danios.component.html',
-  styleUrls: ['./evaluacion-danios.component.scss'],
+  selector: "app-evaluacion-danios",
+  templateUrl: "./evaluacion-danios.component.html",
+  styleUrls: ["./evaluacion-danios.component.scss"],
   providers: [LiquidacionCalculadorService],
   // TODO (FASE 2): Agrega providers: [LiquidacionCalculadorService]
   //   al decorador. Cada instancia de este componente debe tener SU
@@ -53,7 +53,7 @@ export class EvaluacionDaniosComponent implements OnInit {
     private readonly siniestrosApi: SiniestrosApiService,
     // TODO (FASE 2): Inyecta aquí el LiquidacionCalculadorService.
     //   El servicio viene de la lista de providers del componente.
-    private readonly calculador: LiquidacionCalculadorService
+    private readonly calculador: LiquidacionCalculadorService,
   ) {}
 
   ngOnInit(): void {
@@ -69,7 +69,7 @@ export class EvaluacionDaniosComponent implements OnInit {
       },
       error: () => {
         this.cargando = false;
-      }
+      },
     });
   }
 
@@ -81,7 +81,7 @@ export class EvaluacionDaniosComponent implements OnInit {
   //   - CRITERIO VERIFICABLE: tras N mutaciones, los elementos del DOM
   //     de la tabla deben ser los mismos nodos (no recreados).
   rastrearPorId(_indice: number, siniestro: Siniestro): number {
-    throw new Error('Método no implementado: rastrearPorId');
+    return siniestro.id;
   }
 
   /** Recalcula la liquidación de un siniestro (aislada por instancia). */
@@ -97,12 +97,13 @@ export class EvaluacionDaniosComponent implements OnInit {
 
     const indice = Math.floor(Math.random() * this.siniestros.length);
     const siniestroAMutar = this.siniestros[indice];
-    const delta = Math.round((Math.random() * 4000000 - 2000000) / 100000) * 100000;
+    const delta =
+      Math.round((Math.random() * 4000000 - 2000000) / 100000) * 100000;
 
     this.siniestros = this.siniestros.map((s) =>
       s.id === siniestroAMutar.id
         ? { ...s, montoEstimado: Math.max(100000, s.montoEstimado + delta) }
-        : s
+        : s,
     );
 
     this.contadorMutaciones++;
